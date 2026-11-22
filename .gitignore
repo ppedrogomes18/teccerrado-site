@@ -1,1 +1,7 @@
 .DS_Store
+
+# Template de referência (Fuelplate): nunca vai para o repositório nem para o site
+_referencia/
+
+# Relatórios locais de Lighthouse
+.lighthouse/

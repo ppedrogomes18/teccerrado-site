@@ -6,11 +6,26 @@ Site de uma página da TecCerrado, assistência técnica de computadores em Luzi
 ```
 index.html            página inteira (todo o texto fica aqui)
 css/style.css         estilos (feitos primeiro para o celular)
-js/main.js            CONFIG (WhatsApp/Instagram), menu, animações e easter egg
+js/main.js            CONFIG (WhatsApp/Instagram), menu, barra do WhatsApp e easter egg
+js/animacoes.js       animações (GSAP), carrossel dos serviços e abas do "Como funciona"
 assets/               logos originais, logo.svg e favicon.svg
+assets/fonts/         fontes Instrument Serif e Inter (licença OFL, arquivos .txt ao lado)
 assets/img/           imagens otimizadas, imagem de compartilhamento e fotos provisórias
 scripts/gerar-imagens.py   gera as imagens otimizadas a partir dos logos
 ```
+
+## Visual e animações
+
+O visual (fundo papel, cards arredondados, títulos em serifada, menu em pílula,
+carrossel e seção fixada com abas) foi inspirado no template "Fuelplate", de
+Kedhareswer Naidu (licença MIT). Logos, mascote, cores e textos são da TecCerrado.
+
+- As animações usam o **GSAP** (com ScrollTrigger), carregado do CDN cdnjs no `<head>`.
+  Se o CDN falhar, o site funciona normalmente, só que sem animação.
+- Quem ativa "reduzir movimento" vê tudo estático: nada fica escondido, fixado ou
+  animado pela rolagem (o carrossel vira lista e os 3 passos aparecem juntos).
+- A conversa de WhatsApp dentro do celular, no "Como funciona", é só um exemplo
+  genérico. Ela fica no `index.html` (procure `chat__msgs`).
 
 ## Encontrando o que falta preencher
 
@@ -72,6 +87,10 @@ fotos e depoimentos reais. O código delas está guardado em `secoes-guardadas.h
 Para trazer de volta, copie o trecho desse arquivo e cole no `index.html`, logo antes
 do comentário `Criação de sites`. O comparador volta a funcionar sozinho, porque o
 `main.js` já está preparado. Depois, edite o conteúdo como explicado abaixo.
+
+Atenção: com o visual novo, os estilos dessas duas seções (comparador, galeria e
+cartões de depoimento) saíram do `css/style.css`. Ao trazê-las de volta, será preciso
+recriar esses estilos no visual novo (ou me pedir).
 
 ### Antes e depois (comparador)
 
@@ -158,7 +177,9 @@ O arquivo `_config.yml` lista o que fica no repositório mas **não** vai para o
 
 - Quem ativa "reduzir movimento" no celular ou no computador vê o site sem animações
   (o mascote fica parado na pose do logo e a caça aos bugs é desligada).
-- O verde-oliva (`#6B8E23`) é usado só em texto grande, para manter bom contraste.
+- O verde-oliva (`#6B8E23`) é usado só em texto grande e em detalhes. Em texto pequeno
+  e em fundos com texto claro entra a mesma oliva mais fechada (`#4D6718`), que passa no
+  contraste AA.
 - O menu, as dúvidas e o comparador antes/depois funcionam pelo teclado.
 
 ## Easter egg

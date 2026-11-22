@@ -44,6 +44,8 @@ function prepararMenu() {
     botao.setAttribute('aria-expanded', String(abrir));
     botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
     menu.classList.toggle('aberto', abrir);
+    // com o menu aberto a pílula fica sempre "fosca", para dar leitura
+    document.dispatchEvent(new CustomEvent('tc:menu', { detail: abrir }));
   };
 
   botao.addEventListener('click', () => {
@@ -60,26 +62,32 @@ function prepararMenu() {
   });
 }
 
-/* ---------- Cabeçalho e barra fixa do WhatsApp ---------- */
+/* ---------- Cabeçalho e barra fixa do WhatsApp ----------
+   Sobre o hero a pílula do menu é transparente; depois dele
+   (ou com o menu aberto) vira uma barra fosca. */
 function prepararRolagem() {
   const topo = document.querySelector('[data-topo]');
   const hero = document.querySelector('[data-hero]');
   const contato = document.querySelector('[data-contato]');
   const barra = document.querySelector('[data-barra-wa]');
-  if (!hero || !barra || !('IntersectionObserver' in window)) return;
+  if (!topo || !hero || !('IntersectionObserver' in window)) {
+    if (topo) topo.dataset.compact = 'true';
+    return;
+  }
 
   let heroVisivel = true;
   let contatoVisivel = false;
+  let menuAberto = false;
   const atualizar = () => {
     // a barra aparece depois do hero e some quando o CTA final está na tela
-    barra.classList.toggle('visivel', !heroVisivel && !contatoVisivel);
-    topo.classList.toggle('rolou', !heroVisivel);
+    if (barra) barra.classList.toggle('visivel', !heroVisivel && !contatoVisivel);
+    topo.dataset.compact = String(!heroVisivel || menuAberto);
   };
 
   new IntersectionObserver(([entrada]) => {
     heroVisivel = entrada.isIntersecting;
     atualizar();
-  }, { rootMargin: '-120px 0px 0px 0px' }).observe(hero);
+  }, { rootMargin: '-90px 0px 0px 0px' }).observe(hero);
 
   if (contato) {
     new IntersectionObserver(([entrada]) => {
@@ -87,29 +95,10 @@ function prepararRolagem() {
       atualizar();
     }, { threshold: 0.25 }).observe(contato);
   }
-}
 
-/* ---------- Revelar seções ao rolar ---------- */
-function prepararReveal() {
-  const itens = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || reduzMovimento.matches) {
-    itens.forEach((el) => el.classList.add('visivel'));
-    return;
-  }
-  const obs = new IntersectionObserver((entradas) => {
-    entradas.forEach((entrada) => {
-      if (!entrada.isIntersecting) return;
-      entrada.target.classList.add('visivel');
-      obs.unobserve(entrada.target);
-    });
-  }, { rootMargin: '0px 0px -8% 0px' });
-
-  itens.forEach((el) => {
-    // pequeno atraso em cascata para itens lado a lado
-    const irmaos = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-    const indice = irmaos.indexOf(el);
-    if (indice > 0) el.style.transitionDelay = `${Math.min(indice, 5) * 70}ms`;
-    obs.observe(el);
+  document.addEventListener('tc:menu', (e) => {
+    menuAberto = e.detail;
+    atualizar();
   });
 }
 
@@ -316,6 +305,5 @@ function prepararCacaBugs() {
 prepararLinks();
 prepararMenu();
 prepararRolagem();
-prepararReveal();
 prepararComparador();
 prepararCacaBugs();

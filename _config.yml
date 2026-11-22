@@ -1,6 +1,7 @@
 # Configuração do GitHub Pages.
 # Estes arquivos ficam no repositório, mas não são publicados no site.
 exclude:
+  - _referencia/
   - README.md
   - scripts/
   - secoes-guardadas.html
