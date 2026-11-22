@@ -590,6 +590,9 @@ html.anim .topo { opacity: 0; }
   /* os cards de lado não podem criar rolagem horizontal
      (hidden aqui, e não clip na seção: clip faz o Chrome contar CLS à toa) */
   overflow: hidden;
+  /* os z-index dos cards (até 100) valem só aqui dentro: nunca passam por cima
+     do menu, do placar ou da barra do WhatsApp */
+  isolation: isolate;
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
