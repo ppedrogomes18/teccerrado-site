@@ -78,11 +78,23 @@ function prepararRolagem() {
   let heroVisivel = true;
   let contatoVisivel = false;
   let menuAberto = false;
+  // no celular o hero é mais alto que a tela: a pílula fica fosca logo que a
+  // pessoa rola um pouco, para o texto do hero não passar por baixo dos ícones
+  const telaEstreita = window.matchMedia('(max-width: 960px)');
+  let rolouUmPouco = window.scrollY > 40;
   const atualizar = () => {
     // a barra aparece depois do hero e some quando o CTA final está na tela
     if (barra) barra.classList.toggle('visivel', !heroVisivel && !contatoVisivel);
-    topo.dataset.compact = String(!heroVisivel || menuAberto);
+    topo.dataset.compact = String(!heroVisivel || menuAberto || (telaEstreita.matches && rolouUmPouco));
   };
+  window.addEventListener('scroll', () => {
+    const agora = window.scrollY > 40;
+    if (agora !== rolouUmPouco) {
+      rolouUmPouco = agora;
+      atualizar();
+    }
+  }, { passive: true });
+  telaEstreita.addEventListener?.('change', atualizar);
 
   new IntersectionObserver(([entrada]) => {
     heroVisivel = entrada.isIntersecting;

@@ -1414,4 +1414,14 @@ html.anim .topo { opacity: 0; }
 
 @media (max-width: 720px) {
   .celular { transform: scale(.92); transform-origin: top center; margin-bottom: -46px; }
+
+  /* bolinhas do CTA: menores e só em cima, longe do horário e da cidade */
+  .orbita { width: 52px; height: 52px; }
+  .orbita--1 { left: 4%; top: 4%; }
+  .orbita--2 { right: 4%; top: 7%; }
+  .orbita--3,
+  .orbita--4 { display: none; }
+
+  /* espaço para a barra fixa do WhatsApp não cobrir o fim do rodapé */
+  .rodape { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
