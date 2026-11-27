@@ -314,7 +314,17 @@ function prepararCacaBugs() {
   else window.addEventListener('load', comecar, { once: true });
 }
 
+/* ---------- Prints dos sites: sem o arquivo, fica o placeholder com o nome ---------- */
+function prepararPrints() {
+  document.querySelectorAll('[data-print]').forEach((img) => {
+    const vazio = () => img.parentElement.classList.add('is-vazio');
+    if (img.complete && img.naturalWidth === 0) vazio();
+    else img.addEventListener('error', vazio, { once: true });
+  });
+}
+
 prepararLinks();
+prepararPrints();
 prepararMenu();
 prepararRolagem();
 prepararComparador();
