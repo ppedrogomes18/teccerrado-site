@@ -82,14 +82,21 @@ Também em `index.html`:
 
 ## Sites que a gente já fez
 
-Na seção "Sites" há três cards (NC Fisioterapia, Cerrado Bike Trilhas e TecCerrado).
-Enquanto os prints não existem, cada card mostra um quadro bege com o nome do projeto.
+Na seção "Sites" há três cards (NC Fisioterapia, Cerrado Bike Trilhas e TecCerrado),
+cada um com o print da página inicial do site em `assets/cases/`
+(`nc-fisioterapia.webp`, `cerrado-bike.webp` e `teccerrado.webp`, 1280 × 800).
 
-1. Tire um print da página inicial de cada site, recorte em 1280 × 800 e salve em `.webp`.
-2. Coloque em `assets/cases/` com estes nomes: `nc-fisioterapia.webp`,
-   `cerrado-bike.webp` e `teccerrado.webp`. O print aparece sozinho, sem mexer no HTML.
-3. Para um depoimento real (com autorização do cliente), procure `Depoimento do cliente`
-   no `index.html`, descomente o bloco e preencha.
+- Para atualizar um print, tire um novo em 1280 × 800, salve em `.webp` e substitua o
+  arquivo mantendo o mesmo nome. Dá para gerar direto pelo Chrome, sem instalar nada:
+
+  ```bash
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+    --hide-scrollbars --force-prefers-reduced-motion --window-size=1280,800 \
+    --virtual-time-budget=8000 --screenshot="$PWD/assets/cases/teccerrado.webp" \
+    https://teccerrado.com.br/
+  ```
+- Para um depoimento real (com autorização do cliente), procure `Depoimento do cliente`
+  no `index.html`, descomente o bloco e preencha.
 
 ## Fotos e depoimentos (retirados por enquanto)
 
