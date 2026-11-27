@@ -80,6 +80,17 @@ Também em `index.html`:
 - **Horário:** procure `seg. a sáb., das 8h às 18h` e também `openingHours` no bloco
   `application/ld+json`, no topo do arquivo (formato: `Mo-Sa 08:00-18:00`).
 
+## Sites que a gente já fez
+
+Na seção "Sites" há três cards (NC Fisioterapia, Cerrado Bike Trilhas e TecCerrado).
+Enquanto os prints não existem, cada card mostra um quadro bege com o nome do projeto.
+
+1. Tire um print da página inicial de cada site, recorte em 1280 × 800 e salve em `.webp`.
+2. Coloque em `assets/cases/` com estes nomes: `nc-fisioterapia.webp`,
+   `cerrado-bike.webp` e `teccerrado.webp`. O print aparece sozinho, sem mexer no HTML.
+3. Para um depoimento real (com autorização do cliente), procure `Depoimento do cliente`
+   no `index.html`, descomente o bloco e preencha.
+
 ## Fotos e depoimentos (retirados por enquanto)
 
 As seções **Antes e depois** e **Depoimentos** foram tiradas do site até existirem
