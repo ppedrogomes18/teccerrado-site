@@ -947,6 +947,7 @@ html.anim .topo { opacity: 0; }
   list-style: none;
 }
 .case {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -959,17 +960,7 @@ html.anim .topo { opacity: 0; }
   position: relative;
   aspect-ratio: 16 / 10;
   background: var(--superficie);
-}
-.case__vazio {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  color: var(--tinta-suave);
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  text-align: center;
+  border-bottom: 1px solid var(--linha);
 }
 .case__print img {
   position: absolute;
@@ -979,7 +970,6 @@ html.anim .topo { opacity: 0; }
   object-fit: cover;
   object-position: top;
 }
-.case__print.is-vazio img { display: none; }
 .case__corpo {
   flex: 1;
   display: flex;
@@ -995,9 +985,14 @@ html.anim .topo { opacity: 0; }
   line-height: 1.05;
   letter-spacing: -.02em;
 }
+/* etiqueta fica sobre o canto do print, para os títulos dos cards ficarem alinhados */
 .case__tag {
-  align-self: flex-start;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
   padding: 4px 10px;
+  box-shadow: 0 1px 2px rgba(21, 18, 14, .2);
   border-radius: 999px;
   background: var(--sage);
   color: var(--oliva-escuro);
@@ -1395,7 +1390,7 @@ html.anim .topo { opacity: 0; }
   .tile--intro { padding: 36px; }
   /* tablet: um case por linha, print do lado do texto */
   .case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .case__print { aspect-ratio: auto; min-height: 220px; }
+  .case__print { aspect-ratio: auto; min-height: 220px; border-bottom: 0; border-right: 1px solid var(--linha); }
 
   .sobre { padding: 44px; }
 
@@ -1487,7 +1482,7 @@ html.anim .topo { opacity: 0; }
   .bento .tile--busca { grid-column: auto; }
   .cases__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .case { display: flex; }
-  .case__print { aspect-ratio: 16 / 10; min-height: 0; }
+  .case__print { aspect-ratio: 16 / 10; min-height: 0; border-right: 0; border-bottom: 1px solid var(--linha); }
 
   .sobre {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
