@@ -6,7 +6,6 @@
   <title>TecCerrado | Assistência técnica de computadores em Luziânia - GO</title>
   <meta name="description" content="Manutenção, limpeza, upgrade de SSD e memória, formatação e montagem de PC em Luziânia - GO. Atendimento em domicílio e orçamento rápido pelo WhatsApp.">
   <meta name="theme-color" content="#0D0C08">
-  <!-- TODO: trocar pelo domínio definitivo -->
   <link rel="canonical" href="https://teccerrado.com.br/">
 
   <!-- Compartilhamento (Open Graph / Twitter) -->
@@ -55,21 +54,79 @@
   <script src="js/main.js" defer></script>
   <script src="js/animacoes.js" defer></script>
 
-  <!-- TODO: horário e domínio -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": "https://teccerrado.com.br/#empresa",
     "name": "TecCerrado",
     "description": "Assistência técnica de computadores e notebooks em Luziânia - GO: manutenção, limpeza, upgrade de memória RAM e SSD, formatação, montagem de PC, atendimento em domicílio e criação de sites.",
     "url": "https://teccerrado.com.br/",
     "logo": "https://teccerrado.com.br/assets/img/logo-quadrada-512.png",
     "image": "https://teccerrado.com.br/assets/img/og-image.png",
     "telephone": "+55-61-99964-4640",
-    "areaServed": "Luziânia, GO",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Luziânia",
+      "addressRegion": "GO",
+      "addressCountry": "BR"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Luziânia"
+    },
     "priceRange": "R$",
     "sameAs": ["https://www.instagram.com/tec_cerrado/"],
     "openingHours": "Mo-Sa 08:00-18:00"
+  }
+  </script>
+  <!-- Mesmo texto da seção Dúvidas: ao mudar uma resposta lá, mude aqui também. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Os serviços têm garantia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Todo serviço tem garantia de 90 dias. Se o mesmo problema voltar nesse período, a gente resolve sem custo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto tempo demora o serviço?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Limpeza e formatação costumam ficar prontas no mesmo dia ou no dia seguinte. Quando precisa comprar peça, o prazo depende da entrega, e a gente sempre avisa antes de começar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Meus arquivos ficam salvos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Antes de formatar, fazemos backup dos seus documentos, fotos e tudo o que for importante, e conferimos com você depois. Seus arquivos são tratados com total sigilo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quais são as formas de pagamento?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aceitamos Pix e dinheiro. O valor é sempre combinado antes do serviço."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quais regiões vocês atendem?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Atendemos em domicílio em toda Luziânia - GO. Mora em outra cidade do Entorno? Chama no WhatsApp que a gente vê o que dá pra fazer."
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -714,7 +771,6 @@
           <li>
             <a href="https://www.instagram.com/tec_cerrado/" data-ig target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg> <span data-ig-handle>@tec_cerrado</span></a>
           </li>
-          <!-- TODO: horário de atendimento -->
           <li><strong>Horário:</strong> seg. a sáb., das 8h às 18h</li>
           <li><strong>Atendemos em Luziânia - GO</strong></li>
         </ul>
