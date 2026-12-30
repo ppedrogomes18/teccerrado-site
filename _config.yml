@@ -3,6 +3,7 @@
 exclude:
   - _referencia/
   - README.md
+  - docs/
   - scripts/
   - secoes-guardadas.html
   - assets/img/antes-placeholder.svg
